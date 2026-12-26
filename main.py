@@ -1,112 +1,36 @@
-money = 0
-answer_one = int(input("""Привет! Тебе будут задаваться вопросы, а тебе нужно выбрать на них ответ, вот первый вопрос:
-Кто крестил Русь в 988 году?
-1. Иван Калита
-2. Ярослав Мудрый
-3. Владимир Святославич
-4. Михаил Алексеевич
-"""))
-if answer_one == 3:
-    money = money + 10000
-    answer_two = int(input(f"""Правильно! У тебя {money} рублей, Второй вопрос:
-Как не может ходить ферзь в шахматах?
-1. Как конь
-2. Как офицер
-3. Как ладья
-4. Как пешка
-"""))  
-    if answer_two == 1:
-        money = money + 20000
-        answer_three = int(input(f"""Верно! У вас {money} рублей, Следующий вопрос:
-Кого приняли за ревизора в одноименной комедии?
-1. Лука Лукича
-2. Петра Васильевича
-3. Ивана Александровича
-4. Городничего другого города
-"""))
-        if answer_three == 3:
-            money = money + 30000
-            answer_four = int(input(f"""Верный ответ! Ты имеешь {money} реблей, Четвертый вопрос:
-Как в физике обозначается 'изменение'?
-1. альфа
-2. бета
-3. дельта
-4. лямбда            
-"""))
-            if answer_four == 3:
-                money = money + 40000
-                answer_five = int(input(f"""Правильно! У вас {money} рублей, Пятый вопрос:
-В одной популярной басне про командную работу, было три героя, кто это?
-1. Лебедь, рак, медведь
-2. Щука, селезень, сом
-3. Утка, синица, ворона
-4. Лебедь, рак, щука  
-"""))
-                if answer_five == 4:
-                    money = money + 50000
-                    answer_six = int(input(f"""Верно, У вас {money} рублей, следующий:
-В математике, есть специальный способ решения квадратных уравнений, какова его формула (a2 - степень)?
-1. (b2 - 4ac)
-2. (k2 - ac)
-3. a2 - 2ab + b2
-4. y = kx + b
-"""))   
-                    if answer_six == 1:
-                        money = money + 50000
-                        answer_seven = int(input(f"""Правильно, У вас {money} рублей, идем дальше:
-В каком городе стоит столб, на котором Петр 1 назван как 'капитан'?
-1. Мурманск
-2. Санкт-Петербург
-3. Воронеж
-4. Архангельск
-"""))
-                        if answer_seven == 4:
-                            money = money + 100000
-                            answer_eight = int(input(f"""Верно! У вас {money} рублей,
-Где русские, в ходе Северной войны поторпели сокрушительное поражение?
-1. Первая Полтавская битва
-2. Битва под Головчином
-3. Вторая Полтавская битва
-4. Выборгское сражение
-"""))
-                            if answer_eight == 1:
-                                money = money + 100000
-                                answer_nine = int(input(f"""Правильный ответ! У вас {money} рублей
-Когда был основан Санкт-Петербург?
-1. 16 апреля 1701г
-2. 15 мая 1700г
-3. 16 мая 1703г
-4. 27 марта 1703г 
-"""))
-                                if answer_nine == 3:
-                                    money = money + 200000
-                                    answer_ten = int(input(f"""У вас {money} рублей, Последний вопрос: 
-Кто правил в периоде с 1730 и 1740 года в России?
-1. Анна Иоанновна
-2. Павел 1
-3. Алексей Михайлович
-4. Иоанн 6 Антонович 
-"""))
-                                    if answer_ten == 1:
-                                        print("Поздравляем! Вы выиграли 1млн рублей")
-                                        print(" ")
-                                    else:
-                                        print(f"Вы были близко, но проиграли. У вас {money}")
-                                else:
-                                    print(f"Вы проиграли. У вас {money}")
-                            else:
-                                print(f"Проигрыш. У вас {money}")
-                        else:
-                            print(f"К сожалению, ответ неверный. У вас {money}")
-                    else:
-                        print(f"Вы проиграли. У вас {money}")
-                else:
-                    print(f"Неверно. У вас {money}")
-            else:
-                print(f"Проигрыш. У вас {money}")
-        else:
-            print(f"Вы проиграли. У вас {money}")
-    else:
-        print(f"Неверно. У вас {money}")
-else:
-    print("Неверный ответ. У вас ничего нет")
+text = input("Введите сообщение: ")
+length_text = len(text)
+print(f"Количество символов в строке: {length_text}")
+print(f"Второй символ в строке: {text[1]}")
+print(f"Последний символ в строке: {text[-1]}")
+print(f"Первые три символа: {text[0:3]}")
+print(f"Последние три символа: {text[-3:]}")
+
+color_name = int(input("Выберете цвет для покраски (1. красный 2. синий 3. зеленый): "))
+color_start = int(input("Введите индекс начала покраски текста: "))
+color_end = int(input("Введите индекс окончания покраски текста: "))
+if color_name == 1:
+    colorized_text = f"{text[:color_start]}\u001b[31m{text[color_start:color_end]}\u001b[0m{text[color_end:]}"
+elif color_name == 2:
+    colorized_text = f"{text[:color_start]}\u001b[34m{text[color_start:color_end]}\u001b[0m{text[color_end:]}"
+elif color_name == 3:
+    colorized_text = f"{text[:color_start]}\u001b[32m{text[color_start:color_end]}\u001b[0m{text[color_end:]}"
+print(colorized_text)
+
+old_char = input("Введите символ, который вы хотите заменить: ")
+new_char = input("Введите символ, на который вы хотите заменить символ: ")
+modified_text = text.replace(old_char, new_char)
+print(modified_text)
+
+even_chars = modified_text[1::2]
+odd_chars = modified_text[0::2]
+print(f"Четные буквы: {even_chars}")
+print(f"Нечетные буквы: {odd_chars}")
+
+reversed_text = modified_text[::-1]
+print(f"Инверсия: {reversed_text}")
+
+middle_text = length_text // 2
+swapped_text = modified_text[middle_text:] + modified_text[:middle_text]
+print(f"Смена мест первой и второй части текста: {swapped_text}")
+
